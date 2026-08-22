@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: scrap-yard-manager-v9-intensive
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#17211d"/>
+<title>Scrap Yard Manager v9</title>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">SY</div><div><strong>Scrap Yard Manager</strong><small>Version 9 · Intensive Test</small></div></div>
+  <nav class="desktop-nav">
+    <button class="nav active" data-view="dashboard">Dashboard</button>
+    <button class="nav" data-view="ticket">New Ticket</button>
+    <button class="nav" data-view="open">Open Tickets</button>
+    <button class="nav" data-view="customers">Customers</button>
+    <button class="nav" data-view="inventory">Inventory</button>
+    <button class="nav" data-view="buyers">Buyers & Sales</button>
+    <button class="nav" data-view="prices">Prices</button>
+    <button class="nav" data-view="history">History</button>
+    <button class="nav" data-view="scanner">Scanner</button>
+    <button class="nav" data-view="settings">Receipt Setup</button>
+  </nav>
+</aside>
+<main>
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p id="todayText"></p></div>
+  <div class="top-actions"><button class="employee-chip" id="employeeChip">Not signed in</button><button class="primary compact" id="topNewTicket">+ Ticket</button></div>
+</header>
+
+<section id="dashboard" class="view active">
+  <div class="stats"><article><span>Completed Tickets</span><strong id="statTickets">0</strong></article><article><span>Open Tickets</span><strong id="statOpen">0</strong></article><article><span>Inventory</span><strong id="statWeight">0 lb</strong></article><article><span>Paid Out</span><strong id="statPayout">$0.00</strong></article></div>
+  <div class="grid2"><article class="panel"><div class="panelhead"><h2>Recent Purchases</h2></div><div id="dashboardRecent"></div></article><article class="panel"><div class="panelhead"><h2>Outbound Sales</h2></div><div id="dashboardSales"></div></article></div>
+</section>
+
+<section id="ticket" class="view">
+  <div class="ticket-banner"><div><small id="ticketStatusLabel">NEW TICKET</small><strong id="ticketNumberLabel">Unsaved</strong></div><button class="secondary" id="startFresh">Start Fresh</button></div>
+  <article class="panel">
+    <div class="step-title"><span>1</span><div><h2>Customer</h2><p>Search, scan, or add a seller.</p></div></div>
+    <div class="row"><div class="field grow"><label>Search customer</label><input id="ticketCustomerSearch" placeholder="Name, phone, company, or barcode"/><div id="ticketCustomerResults" class="search-results"></div></div><button class="secondary full-mobile" id="addCustomerFromTicket">+ Add Customer</button></div>
+    <div id="selectedCustomer" class="selected hidden"></div>
+  </article>
+  <article class="panel">
+    <div class="step-title"><span>2</span><div><h2>Vehicle / Transaction</h2><p>Optional transaction details.</p></div></div>
+    <div class="grid2"><div class="field"><label>Seller ID</label><input id="ticketIdNumber"/></div><div class="field"><label>ID Expiration</label><input id="ticketIdExpiration" type="date"/></div><div class="field"><label>Plate</label><input id="ticketPlate"/></div><div class="field"><label>Vehicle</label><input id="ticketVehicle"/></div></div>
+  </article>
+  <article class="panel">
+    <div class="step-title"><span>3</span><div><h2>Add Material</h2><p>Scan a commodity barcode or select it.</p></div></div>
+    <div class="favorite-strip" id="favoriteCommodities"></div>
+    <div class="material-grid"><div class="field wide"><label>Commodity</label><select id="commoditySelect"></select></div><div class="field"><label>Gross lb</label><input id="grossWeight" type="number" inputmode="decimal"/></div><div class="field"><label>Tare lb</label><input id="tareWeight" type="number" inputmode="decimal"/></div><div class="field"><label>Rate</label><input id="linePrice" type="number" inputmode="decimal" step=".0001"/></div><button class="primary add-material" id="addLine">Add Material</button></div>
+    <p id="pricingHint" class="hint"></p><div id="ticketLines" class="line-cards"></div>
+    <div class="ticket-summary"><div><span>Net Weight</span><strong id="ticketWeight">0 lb</strong></div><div><span>Ticket Total</span><strong id="ticketTotal">$0.00</strong></div></div>
+  </article>
+  <article class="panel"><div class="step-title"><span>4</span><div><h2>Payment</h2><p>Payment and notes.</p></div></div><div class="payment-options"><button class="pay active" data-payment="Cash">Cash</button><button class="pay" data-payment="Check">Check</button><button class="pay" data-payment="ACH">ACH</button><button class="pay" data-payment="Account">Account</button></div><div class="field"><label>Notes</label><textarea id="ticketNotes"></textarea></div></article>
+  <div class="ticket-actions"><button class="secondary big" id="saveDraft">Save Open Ticket</button><button class="primary big" id="completeTicket">Complete Purchase</button></div>
+</section>
+
+<section id="open" class="view"><article class="panel"><div class="panelhead"><h2>Open Tickets</h2><p>Drafts can be deleted if entered by mistake.</p></div><div id="openTicketList" class="card-list"></div></article></section>
+
+<section id="customers" class="view"><article class="panel"><div class="panelhead split"><div><h2>Customers</h2><p>Seller records and barcodes.</p></div><button class="primary" id="addCustomerBtn">+ Customer</button></div><div class="field"><label>Search</label><input id="customerSearch"/></div><div id="customerList" class="card-list"></div></article></section>
+
+<section id="inventory" class="view"><div class="stats"><article><span>Pounds On Hand</span><strong id="invTotalWeight">0 lb</strong></article><article><span>Cost Basis</span><strong id="invCost">$0.00</strong></article><article><span>Commodities</span><strong id="invCount">0</strong></article><article><span>Outbound Sales</span><strong id="invSalesCount">0</strong></article></div><article class="panel"><div class="panelhead"><h2>Inventory</h2></div><div id="inventoryList" class="card-list"></div></article></section>
+
+<section id="buyers" class="view">
+  <article class="panel"><div class="panelhead split"><div><h2>Buyers</h2><p>Companies that purchase material from the yard.</p></div><button class="primary" id="addBuyerBtn">+ Buyer</button></div><div id="buyerList" class="card-list"></div></article>
+  <article class="panel"><div class="panelhead"><h2>Record Outbound Sale</h2></div><div class="grid2"><div class="field"><label>Buyer</label><select id="saleBuyer"></select></div><div class="field"><label>Commodity</label><select id="saleCommodity"></select></div><div class="field"><label>Weight lb</label><input id="saleWeight" type="number" inputmode="decimal"/></div><div class="field"><label>Sale price / lb</label><input id="salePrice" type="number" inputmode="decimal" step=".0001"/></div><div class="field"><label>Freight</label><input id="saleFreight" type="number" inputmode="decimal" step=".01"/></div><div class="field"><label>PO Number</label><input id="salePO"/></div><div class="field"><label>Load Number</label><input id="saleLoad"/></div><div class="field"><label>Notes</label><input id="saleNotes"/></div></div><button class="primary big" id="recordSale">Record Sale / Shipment</button><div id="saleEstimate" class="profit-box"></div></article>
+  <article class="panel"><div class="panelhead"><h2>Recent Outbound Sales</h2></div><div id="saleList" class="card-list"></div></article>
+</section>
+
+<section id="prices" class="view"><article class="panel"><div class="panelhead"><h2>Commodity Prices & Barcodes</h2><p>Admin-controlled.</p></div><div id="priceList" class="card-list"></div></article></section>
+
+<section id="history" class="view"><article class="panel"><div class="panelhead"><h2>Ticket History</h2><p>Completed tickets are voided—not erased—so the audit trail remains intact.</p></div><div class="field"><label>Search</label><input id="historySearch" placeholder="Ticket, customer, status"/></div><div id="historyList" class="card-list"></div></article></section>
+
+<section id="scanner" class="view"><article class="panel"><div class="panelhead"><h2>Barcode Scanner</h2><p>Works with keyboard-wedge USB/Bluetooth scanners that send Enter after the barcode.</p></div><div class="scanner-display"><span>LAST SCAN</span><strong id="lastScan">Waiting…</strong><small id="lastScanResult">Scan a customer, commodity, buyer, or TKT-#### code.</small></div><div class="field"><label>Manual test scan</label><input id="manualScan" placeholder="Type barcode and press Enter"/></div></article></section>
+
+<section id="settings" class="view"><article class="panel"><div class="panelhead"><h2>Receipt Setup</h2><p>Customize the printed purchase ticket.</p></div><div class="grid2"><div class="field"><label>Company Name</label><input id="setCompanyName"/></div><div class="field"><label>Phone</label><input id="setCompanyPhone"/></div><div class="field"><label>Address</label><input id="setCompanyAddress"/></div><div class="field"><label>Receipt Footer</label><input id="setReceiptFooter"/></div></div><label class="check"><input id="setShowSellerId" type="checkbox"/> Show seller ID number on receipt</label><button class="primary" id="saveSettings">Save Receipt Settings</button></article></section>
+</main></div>
+
+<nav class="mobile-nav"><button class="nav active" data-view="dashboard"><b>⌂</b><small>Home</small></button><button class="nav" data-view="ticket"><b>＋</b><small>Ticket</small></button><button class="nav" data-view="open"><b>◷</b><small>Open</small></button><button class="nav" data-view="inventory"><b>▦</b><small>Inventory</small></button><button class="nav" data-view="buyers"><b>↗</b><small>Buyers</small></button></nav>
+
+<dialog id="signinDialog"><form id="signinForm" class="dialog-body"><div class="dialog-head"><h2>Employee Sign In</h2></div><div class="field"><label>Employee</label><select id="signinEmployee"></select></div><div class="field"><label>PIN</label><input id="signinPin" inputmode="numeric"/></div><button class="primary" type="submit">Sign In</button></form></dialog>
+
+<dialog id="customerDialog"><form id="customerForm" class="dialog-body"><div class="dialog-head"><h2 id="customerDialogTitle">Customer</h2><button type="button" class="x" data-close="customerDialog">×</button></div><input id="editCustomerId" type="hidden"/><div class="grid2"><div class="field"><label>First Name</label><input id="firstName"/></div><div class="field"><label>Last Name</label><input id="lastName"/></div></div><div class="field"><label>Company</label><input id="company"/></div><div class="field"><label>Phone</label><input id="phone"/></div><div class="field"><label>Address</label><input id="address"/></div><div class="field"><label>Barcode</label><input id="customerBarcode" placeholder="Scan or enter barcode"/></div><div class="dialog-actions"><button type="button" class="secondary" data-close="customerDialog">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
+
+<dialog id="buyerDialog"><form id="buyerForm" class="dialog-body"><div class="dialog-head"><h2 id="buyerDialogTitle">Buyer</h2><button type="button" class="x" data-close="buyerDialog">×</button></div><input id="editBuyerId" type="hidden"/><div class="field"><label>Company Name</label><input id="buyerName" required/></div><div class="grid2"><div class="field"><label>Contact</label><input id="buyerContact"/></div><div class="field"><label>Phone</label><input id="buyerPhone"/></div><div class="field"><label>Email</label><input id="buyerEmail"/></div><div class="field"><label>Barcode</label><input id="buyerBarcode"/></div></div><div class="field"><label>Address</label><input id="buyerAddress"/></div><div class="field"><label>Notes</label><textarea id="buyerNotes"></textarea></div><div class="dialog-actions"><button type="button" class="secondary" data-close="buyerDialog">Cancel</button><button class="primary" type="submit">Save Buyer</button></div></form></dialog>
+
+<dialog id="voidDialog"><form id="voidForm" class="dialog-body"><div class="dialog-head"><h2>Void Completed Ticket</h2><button type="button" class="x" data-close="voidDialog">×</button></div><input id="voidTicketId" type="hidden"/><p class="warning">Voiding preserves the ticket for audit purposes and reverses its material from inventory.</p><div class="field"><label>Required reason</label><textarea id="voidReason" required placeholder="Example: Duplicate ticket entered by mistake"></textarea></div><div class="dialog-actions"><button type="button" class="secondary" data-close="voidDialog">Cancel</button><button class="danger-btn" type="submit">Void Ticket</button></div></form></dialog>
+
+<dialog id="receiptDialog"><div class="dialog-body receipt-wrap"><div id="receiptContent"></div><div class="dialog-actions"><button class="secondary" data-close="receiptDialog">Close</button><button class="primary" onclick="window.print()">Print Receipt</button></div></div></dialog>
+<script src="/app.js"></script>
+</body></html>
